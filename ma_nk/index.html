@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Outfit", system-ui, sans-serif;
+      text-align: center;
+      background: #070d18;
+      color: #f4f2ef;
+      min-height: 100vh;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 24px 20px 32px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    /* —— Page 1: hero —— */
+    #page1 {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 120% 80% at 50% -20%, rgba(124, 92, 168, 0.35), transparent 55%),
+                  radial-gradient(ellipse 90% 60% at 100% 50%, rgba(212, 168, 83, 0.12), transparent 45%),
+                  radial-gradient(ellipse 80% 50% at 0% 80%, rgba(59, 130, 180, 0.15), transparent 50%),
+                  linear-gradient(165deg, #0a1020 0%, #12182c 40%, #0d1428 100%);
+    }
+
+    #page1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: min(520px, 90vw);
+      height: min(520px, 90vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 65%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px 32px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35),
+                  0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(232, 212, 160, 0.9);
+      margin: 0 0 20px;
+    }
+
+    .hero-photo-wrap {
+      margin: 0 auto 22px;
+      width: fit-content;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.85), rgba(180, 140, 90, 0.5), rgba(140, 110, 200, 0.45));
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4),
+                  0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    }
+
+    .hero-photo {
+      display: block;
+      margin: 0;
+      width: min(200px, 52vw);
+      height: min(200px, 52vw);
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(10, 16, 32, 0.85);
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.65rem, 5vw, 2.05rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fffef8 0%, #e8dcc8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 24px rgba(212, 175, 55, 0.15);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(230, 225, 215, 0.82);
+      margin: 0 0 26px;
+      max-width: 32ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #1a1408;
+      background: linear-gradient(180deg, #f0d78c 0%, #c9a227 45%, #a67c00 100%);
+      box-shadow: 0 4px 0 #7a5a10,
+                  0 12px 32px rgba(201, 162, 39, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #7a5a10,
+                  0 16px 40px rgba(201, 162, 39, 0.45);
+    }
+
+    .hero-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #7a5a10,
+                  0 8px 24px rgba(201, 162, 39, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-btn { transition: none; }
+      .hero-btn:hover { transform: none; }
+    }
+
+    @keyframes hero-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-card {
+        animation: hero-in 0.7s ease-out both;
+      }
+    }
+
+    /* —— Page 2 —— */
+    #page2 {
+      background: #0b1a2f;
+    }
+
+    #page2 h2 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    #page2 img {
+      max-width: 90%;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-card">
+      <p class="hero-kicker">A little surprise for you</p>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="her.jpeg" alt="Happy birthday">
+      </div>
+      <h1 class="hero-title">Happy Birthday to the World’s Best Boss</h1>
+      <p class="hero-sub">I didn’t just get you a gift… I planned something 🤭</p>
+      <button type="button" class="hero-btn" onclick="showPage2()">Unlock your gift</button>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h2>Your Birthday Getaway ✈️</h2>
+
+    <img src="ticket.png" alt="Ticket Image">
+
+    <p style="margin-top:20px;">
+      To receive your official ticket, kindly send your email to:<br>
+      <b>Iwuhamarachi19@gmail.com</b> ✈️💌
+    </p>
+  </div>
+
+  <script>
+    function showPage2() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
